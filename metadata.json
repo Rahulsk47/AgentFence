@@ -1,0 +1,8 @@
+{
+  "name": "AgentFence — AI Agent Security Gateway",
+  "description": "Zero-trust AI agent security gateway with RBAC/ABAC policy enforcement, prompt injection & DLP detection, risk scoring, human-in-the-loop approvals, SHA-256 hash-chained audit logs, 3D gateway topology, and an interactive red-team attack simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
