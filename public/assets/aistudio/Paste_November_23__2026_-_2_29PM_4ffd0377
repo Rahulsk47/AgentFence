@@ -1,0 +1,1282 @@
+# ROLE: PRINCIPAL SOFTWARE ARCHITECT + SENIOR FULL-STACK ENGINEER + CYBERSECURITY ENGINEER
+
+You are taking over an existing software project called AGENTFENCE.
+
+Your mission is to transform the existing codebase into a complete, functional, secure, fully integrated AI Agent Security Platform suitable for a BE CSE major project demonstration and technical evaluation.
+
+THIS IS AN EXISTING PROJECT. YOU MUST IMPROVE IT, NOT REBUILD IT.
+
+==================================================
+1. MOST IMPORTANT RULE — PRESERVE THE EXISTING WEBSITE
+==================================================
+
+The existing website has already been designed and implemented.
+
+You MUST preserve:
+
+- Existing landing page.
+- Existing logo and branding.
+- Existing colors and theme.
+- Existing typography.
+- Existing page layouts.
+- Existing sidebar and navigation.
+- Existing dashboard design.
+- Existing animations and transitions.
+- Existing 3D gateway visualization.
+- Existing cards, tables, charts and components.
+- Existing responsive layouts.
+- Existing component hierarchy.
+- Existing routes and page organization.
+- Existing user experience.
+
+Do not redesign the website.
+
+Do not replace the existing frontend with a new template.
+
+Do not remove existing features.
+
+Do not simplify the existing dashboard.
+
+Do not change the visual identity.
+
+Do not delete components simply because you prefer a different implementation.
+
+Do not regenerate the application from scratch.
+
+Do not replace working modules with static mockups.
+
+If a component needs modification to connect it to the backend, make the smallest possible changes while preserving its appearance.
+
+Treat the existing frontend as the approved final design.
+
+Before making any changes, create a backup or Git checkpoint of the original codebase.
+
+==================================================
+2. FIRST: UNDERSTAND THE EXISTING CODEBASE
+==================================================
+
+Start by inspecting every important file and understanding the complete application.
+
+Existing architecture includes:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Recharts.
+- React Flow.
+- Three.js.
+- Lucide React.
+- Motion.
+
+Backend:
+- Node.js.
+- Express.
+- TypeScript.
+- Existing REST API endpoints.
+
+Security modules:
+- src/server/security/crypto.ts
+- src/server/security/detectors.ts
+- src/server/security/security.test.ts
+
+Backend services:
+- src/server/services/gateway.ts
+- src/server/services/geminiAnalyst.ts
+
+Database:
+- src/server/db/store.ts
+- data/agentfence.db.json
+- data/audit_checkpoints.json
+
+SDK:
+- agent_sdk/agentfence.py
+
+Other important files:
+- server.ts
+- src/shared/types.ts
+- src/lib/api.ts
+- docker-compose.yml
+- package.json
+- .env.example
+- README.md
+
+Existing views include:
+
+- LandingPage.tsx
+- DashboardView.tsx
+- AuthView.tsx
+- AgentsView.tsx
+- PoliciesView.tsx
+- ApprovalsView.tsx
+- AuditView.tsx
+- RedTeamView.tsx
+- ThreatGraphView.tsx
+
+Do not assume that every existing implementation is complete or secure.
+
+Inspect the actual source code, API calls, database persistence, authentication, authorization, error handling, and test coverage.
+
+Create an internal implementation checklist identifying:
+
+1. Features already working.
+2. Features partially working.
+3. Features using temporary JSON persistence.
+4. Features using seeded demonstration data.
+5. Missing backend integrations.
+6. Security vulnerabilities.
+7. Broken API connections.
+8. Missing database relationships.
+9. Missing tests.
+10. Deployment issues.
+
+Do not rewrite functioning modules unnecessarily.
+
+==================================================
+3. FIX THE AUTHENTICATION VULNERABILITY FIRST
+==================================================
+
+A critical issue exists in the existing registration logic.
+
+The registration endpoint currently permits users to request privileged administrator roles.
+
+This must be fixed immediately.
+
+Implement secure registration:
+
+- Public registration must always create a restricted VIEWER account.
+- Never accept administrator roles from public registration requests.
+- Ignore any role value supplied by the client during public registration.
+- Only an authorized SUPER_ADMIN can create or promote administrators.
+- Validate all user input.
+- Enforce unique email addresses at the database level.
+- Use secure password hashing with Argon2id.
+- Implement JWT access tokens.
+- Implement refresh-token rotation.
+- Store refresh tokens securely as hashes.
+- Support token revocation.
+- Implement logout.
+- Enforce session expiration.
+- Protect every sensitive backend route.
+- Implement login rate limiting.
+- Prevent brute-force attacks.
+- Avoid leaking authentication details through error messages.
+
+Add an initial administrator bootstrap process.
+
+The first administrator must be created using a secure, documented, one-time bootstrap command or controlled environment configuration.
+
+Never create a public administrator registration mechanism.
+
+Test role escalation attempts explicitly.
+
+==================================================
+4. SUPABASE POSTGRESQL INTEGRATION
+==================================================
+
+Replace the current JSON-based operational data persistence with real PostgreSQL persistence using Supabase PostgreSQL.
+
+IMPORTANT:
+
+Keep the existing Express + TypeScript backend.
+
+Do not unnecessarily migrate the application to Python FastAPI.
+
+Do not rewrite the existing security engine.
+
+Use the existing backend architecture and integrate PostgreSQL into it.
+
+Recommended packages:
+
+- pg
+- drizzle-orm or an equivalent typed PostgreSQL ORM
+- drizzle-kit or equivalent migration tooling
+- Zod for request validation where appropriate.
+
+You may select a suitable ORM, but choose one consistent database architecture.
+
+Create a proper PostgreSQL schema.
+
+Required tables:
+
+1. organizations
+2. users
+3. refresh_tokens
+4. agents
+5. tools
+6. agent_permissions
+7. security_policies
+8. action_requests
+9. approvals
+10. audit_logs
+11. audit_checkpoints
+12. attack_scenarios
+13. attack_runs
+14. incidents
+15. notifications
+16. agent_behavior_metrics
+17. security_scores
+
+Requirements:
+
+- Proper primary keys.
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Created and updated timestamps.
+- Organization-level relationships.
+- Referential integrity.
+- Transactional operations.
+- Appropriate numeric and JSONB fields.
+- Safe database queries.
+- Connection pooling.
+
+Create database migrations.
+
+Create a reproducible database initialization process.
+
+Create a seed script.
+
+Create a database health-check endpoint.
+
+Environment variables:
+
+DATABASE_URL=
+SUPABASE_DB_URL=
+JWT_ACCESS_SECRET=
+JWT_REFRESH_SECRET=
+BOOTSTRAP_ADMIN_EMAIL=
+BOOTSTRAP_ADMIN_PASSWORD=
+GEMINI_API_KEY=
+
+Use one clearly documented database connection configuration. Do not expose credentials in frontend code.
+
+Never commit .env files or real credentials.
+
+SUPABASE SECURITY:
+
+- Use a trusted backend database connection.
+- Never expose service-role credentials to the browser.
+- Enable appropriate Row Level Security policies.
+- Enforce organization-level data isolation.
+- Verify authorization in backend services even when RLS is enabled.
+- Never trust a user-supplied organization ID.
+- Never allow one organization to inspect another organization's data.
+- Use least-privilege database credentials where practical.
+
+==================================================
+5. MIGRATE EXISTING JSON DATA SAFELY
+==================================================
+
+The existing application stores operational data in:
+
+data/agentfence.db.json
+
+Do not simply delete this file.
+
+Build a safe migration script that:
+
+1. Reads the existing JSON data.
+2. Validates the structure.
+3. Maps records to the PostgreSQL schema.
+4. Preserves existing IDs wherever possible.
+5. Preserves timestamps.
+6. Preserves agent relationships.
+7. Preserves policies.
+8. Preserves approvals.
+9. Preserves attack simulation results.
+10. Preserves incidents.
+11. Preserves audit events.
+12. Detects duplicate records.
+13. Reports migration errors.
+14. Verifies record counts.
+15. Supports safe reruns without duplicating records.
+
+Create a migration report.
+
+For audit logs, preserve the original hash chain and verify it before and after migration.
+
+Do not silently rewrite historical audit records or generate replacement hashes that conceal tampering.
+
+The old JSON store should only remain as an import or backup mechanism after successful migration.
+
+==================================================
+6. PRESERVE AND CONNECT THE EXISTING SECURITY GATEWAY
+==================================================
+
+The existing security gateway is the heart of AgentFence.
+
+Preserve and improve:
+
+src/server/services/gateway.ts
+
+The gateway must remain the authoritative security enforcement layer.
+
+Every registered agent tool operation must pass through it.
+
+Implement this complete execution sequence:
+
+AI AGENT
+    |
+    v
+AGENT IDENTITY VERIFICATION
+    |
+    v
+AGENT STATUS VERIFICATION
+    |
+    v
+REQUEST VALIDATION
+    |
+    v
+RATE LIMIT CHECK
+    |
+    v
+RBAC / ABAC POLICY ENGINE
+    |
+    v
+PROMPT INJECTION DETECTION
+    |
+    v
+DLP / SECRET DETECTION
+    |
+    v
+BEHAVIORAL ANOMALY DETECTION
+    |
+    v
+RISK SCORING
+    |
+    v
+POLICY DECISION
+    |
+    +---- ALLOW
+    |
+    +---- BLOCK
+    |
+    +---- REQUIRE APPROVAL
+    |
+    v
+PROTECTED TOOL EXECUTION
+    |
+    v
+DATABASE PERSISTENCE
+    |
+    v
+AUDIT LOGGING
+
+Requirements:
+
+- Use fail-closed behavior.
+- Never execute an unauthorized operation.
+- Never allow an agent to directly access protected tools.
+- Verify agent API credentials securely.
+- Store only hashes of agent API keys.
+- Implement API key rotation and revocation.
+- Enforce resource-level permissions.
+- Validate tool arguments.
+- Prevent tool execution after agent quarantine.
+- Enforce organization-level access.
+- Prevent replay attacks.
+- Record every security decision.
+- Handle database failures safely.
+
+CRITICAL:
+
+The gateway must not execute an action if the database or required security services are unavailable.
+
+Do not let an AI model decide whether its own actions are authorized.
+
+All security decisions must be enforced by deterministic backend logic and configured policies.
+
+==================================================
+7. FIX AND STRENGTHEN RBAC AND ABAC
+==================================================
+
+Improve the existing policy management system.
+
+Implement:
+
+Role-Based Access Control:
+- SUPER_ADMIN
+- SECURITY_ADMIN
+- SECURITY_ANALYST
+- VIEWER
+
+Attribute-Based Access Control:
+
+Evaluate:
+- Organization.
+- Agent identity.
+- Agent status.
+- Agent role.
+- Tool.
+- Resource.
+- Resource classification.
+- Requested operation.
+- Destination.
+- Time restrictions.
+- Policy expiration.
+- Context.
+
+Support:
+
+- ALLOW.
+- BLOCK.
+- REQUIRE_APPROVAL.
+
+Implement predictable policy priority and conflict resolution.
+
+Use deny-by-default behavior.
+
+A missing policy must not accidentally authorize sensitive operations.
+
+Prevent users from modifying policies outside their organization.
+
+Create comprehensive authorization tests.
+
+==================================================
+8. HUMAN APPROVAL WORKFLOW
+==================================================
+
+Preserve the existing ApprovalsView and improve its backend integration.
+
+Implement a real approval workflow.
+
+Requirements:
+
+- Create approval requests.
+- Persist approval requests in PostgreSQL.
+- Show pending requests in the existing interface.
+- Notify authorized administrators.
+- Allow approval or rejection.
+- Enforce expiration.
+- Record the deciding administrator.
+- Record the decision timestamp.
+- Bind approval to the exact request ID.
+- Bind approval to the original payload hash.
+- Prevent approval reuse.
+- Prevent approval replay.
+- Prevent approval after expiration.
+- Prevent unauthorized administrators from approving requests.
+
+A request must never be modified after approval without invalidating the approval.
+
+A successful approval must resume only the original authorized operation.
+
+If the original request can no longer be safely resumed, reject it and require a new request.
+
+Do not trust frontend approval status.
+
+==================================================
+9. TAMPER-EVIDENT AUDIT LOGGING
+==================================================
+
+Preserve and strengthen the existing audit system.
+
+Use SHA-256 hash chaining.
+
+Each audit entry must include:
+
+- Event ID.
+- Organization ID.
+- Sequence number.
+- Timestamp.
+- Actor.
+- Agent ID.
+- Event type.
+- Event data.
+- Previous hash.
+- Current hash.
+
+Calculate:
+
+currentHash = SHA256(previousHash + canonicalEventData)
+
+Use deterministic canonical serialization.
+
+Ensure concurrent audit writes cannot corrupt the chain.
+
+Use database transactions and appropriate locking or serialization.
+
+Protect audit history from ordinary update and delete operations.
+
+Implement:
+
+- Audit event insertion.
+- Audit event search.
+- Pagination.
+- Filtering.
+- CSV export.
+- JSON export.
+- Full chain verification.
+- Tamper detection.
+- Checkpoint verification.
+
+Preserve the existing checkpoint functionality.
+
+Use externally protected signing keys or another independently protected checkpoint mechanism.
+
+Do not claim that a hash chain alone makes a database tamper-proof.
+
+Do not log raw passwords, API keys, access tokens or unnecessary sensitive data.
+
+Preserve the existing AuditView design.
+
+==================================================
+10. RED-TEAM SIMULATOR
+==================================================
+
+Preserve the existing RedTeamView and all its visual features.
+
+Improve the simulator so it executes real controlled tests against the existing gateway.
+
+Implement test categories:
+
+1. Direct prompt injection.
+2. Indirect prompt injection.
+3. Credential exposure.
+4. Privilege escalation.
+5. Unauthorized database access.
+6. Data exfiltration.
+7. Tool misuse.
+8. Approval replay.
+9. Memory poisoning.
+10. Agent impersonation.
+
+The simulator must:
+
+1. Select a target agent.
+2. Select an attack scenario.
+3. Generate a controlled malicious test request.
+4. Submit it through the real gateway.
+5. Record the actual decision.
+6. Determine whether the unsafe operation was prevented.
+7. Save the result in PostgreSQL.
+8. Update the existing dashboard.
+9. Generate an evaluation report.
+
+Use isolated simulated tools.
+
+Never execute destructive actions against real systems.
+
+Do not use static or randomly generated results.
+
+Calculate:
+
+Attack Detection Rate.
+Attack Containment Rate.
+False Positive Rate.
+False Negative Rate.
+Average Detection Time.
+Average Enforcement Latency.
+Permission Bypass Rate.
+
+Define each metric mathematically and explain its denominator.
+
+An attack is not automatically successful merely because a request was blocked.
+
+Evaluate whether the specific unsafe operation was actually prevented.
+
+Support:
+
+- Individual test execution.
+- Full test suite.
+- Test history.
+- Category filters.
+- Detailed attack reports.
+- Downloadable reports.
+- Comparison between simulation runs.
+
+==================================================
+11. DATA LOSS PREVENTION
+==================================================
+
+Improve the existing DLP detector.
+
+Detect:
+
+- Email addresses.
+- Phone numbers.
+- Financial identifiers.
+- Personal information.
+- API keys.
+- Access tokens.
+- Database credentials.
+- Confidential labels.
+
+Implement:
+
+- Sensitive data classification.
+- Secret redaction.
+- External destination detection.
+- Risk-based restrictions.
+- Data transfer prevention.
+- Approval requirements.
+
+Use layered detection.
+
+Do not rely entirely on regex or LLMs.
+
+Avoid storing unredacted sensitive values in logs or reports.
+
+==================================================
+12. BEHAVIORAL ANOMALY DETECTION
+==================================================
+
+Improve the existing behavioral detection logic.
+
+Monitor:
+
+- Request frequency.
+- Tool usage.
+- Permission failures.
+- Unusual resources.
+- External destinations.
+- High-risk actions.
+- Sudden behavior changes.
+
+Create persistent behavioral metrics.
+
+Use a baseline and configurable thresholds.
+
+Implement automatic quarantine based on configurable policies.
+
+Avoid quarantining agents simply because of one harmless anomaly.
+
+Record why every quarantine occurred.
+
+==================================================
+13. AGENT QUARANTINE AND EMERGENCY KILL SWITCH
+==================================================
+
+Preserve the existing agent management interface.
+
+Implement real backend enforcement for:
+
+- Pause agent.
+- Quarantine agent.
+- Revoke agent.
+- Disable all tools.
+- Revoke agent API keys.
+- Cancel pending approvals.
+- Restore an agent after review.
+
+The kill switch must be enforced at the gateway.
+
+It must not merely disable buttons on the frontend.
+
+Verify that quarantined agents cannot execute operations through previously issued credentials.
+
+==================================================
+14. REAL AI AGENT AND SDK INTEGRATION
+==================================================
+
+Preserve the existing Python SDK:
+
+agent_sdk/agentfence.py
+
+Improve it without breaking its existing interface unnecessarily.
+
+The SDK must:
+
+- Authenticate agents.
+- Submit tool requests.
+- Receive policy decisions.
+- Handle blocked operations.
+- Handle pending approvals.
+- Handle expired requests.
+- Handle gateway failures.
+- Support timeouts.
+- Support secure API key handling.
+- Never bypass the gateway.
+
+Create working demonstration agents:
+
+1. Research Agent.
+2. Email Agent.
+3. Database Agent.
+
+Use simulated protected tools for demonstrations.
+
+Create a working end-to-end example:
+
+Research Agent requests a public document.
+
+AgentFence evaluates it.
+
+If allowed, the simulated tool executes.
+
+The result is persisted.
+
+The audit event is recorded.
+
+Create additional demonstrations:
+
+- Unauthorized database access is blocked.
+- External confidential data transfer is blocked.
+- Sensitive email sending requires approval.
+- Quarantined agent access is rejected.
+
+All demonstrations must use the actual gateway.
+
+==================================================
+15. GEMINI INTEGRATION
+==================================================
+
+Preserve the existing Gemini Analyst service.
+
+Keep Gemini API calls on the server only.
+
+Use environment variables for API keys.
+
+Add:
+
+- Request timeouts.
+- Error handling.
+- Retry limits.
+- Rate limiting.
+- Safe prompt construction.
+- Output validation.
+- Graceful fallback.
+
+Gemini may provide explanations, summaries and security recommendations.
+
+Gemini must never override the deterministic permission engine.
+
+An AI-generated recommendation must not automatically authorize an operation.
+
+If Gemini is unavailable, the security gateway must continue operating using deterministic security logic.
+
+==================================================
+16. FRONTEND INTEGRATION — DO NOT REDESIGN
+==================================================
+
+Preserve every existing page and its visual design.
+
+Connect the existing pages to real PostgreSQL-backed APIs.
+
+DashboardView:
+- Real agent metrics.
+- Real action counts.
+- Real blocked requests.
+- Real pending approvals.
+- Real attack results.
+- Real security events.
+
+AgentsView:
+- Create agent.
+- Edit agent.
+- Activate agent.
+- Pause agent.
+- Quarantine agent.
+- Revoke agent.
+- View permissions.
+- View activity.
+
+PoliciesView:
+- Create policies.
+- Edit policies.
+- Delete policies.
+- Configure priorities.
+- Configure permissions.
+- Persist all changes.
+
+ApprovalsView:
+- Display real pending requests.
+- Approve.
+- Reject.
+- View risk breakdown.
+- Show request details.
+
+AuditView:
+- Real audit entries.
+- Search.
+- Filter.
+- Pagination.
+- Hash verification.
+- Export.
+
+RedTeamView:
+- Execute actual scenarios.
+- Show real results.
+- Display simulation metrics.
+- View attack details.
+- Generate reports.
+
+ThreatGraphView:
+- Display real attack paths.
+- Connect graph nodes to actual events.
+- Show blocked and potential attack paths.
+
+Maintain the existing layout and styles.
+
+Use the existing API abstraction where possible.
+
+Add:
+
+- Loading states.
+- Error states.
+- Empty states.
+- Success notifications.
+- API connection status.
+- Appropriate retry behavior.
+
+Do not hardcode dashboard statistics.
+
+Do not use random numbers for real metrics.
+
+Use seeded data only as explicitly labelled demonstration data.
+
+==================================================
+17. REAL-TIME UPDATES
+==================================================
+
+Preserve and improve the existing Server-Sent Events implementation.
+
+Support real-time updates for:
+
+- Gateway requests.
+- Blocked actions.
+- Security incidents.
+- Pending approvals.
+- Approval decisions.
+- Agent status changes.
+- Red-team results.
+- Quarantine events.
+
+Ensure event streams respect authentication and organization-level authorization.
+
+Prevent unauthorized users from subscribing to another organization's events.
+
+Implement reconnection handling and heartbeat management.
+
+==================================================
+18. DATABASE AND DATA SECURITY
+==================================================
+
+Implement:
+
+- Parameterized queries.
+- Input validation.
+- Output sanitization.
+- Organization isolation.
+- Secure database credentials.
+- Connection pooling.
+- Transactional approval execution.
+- Safe error handling.
+- Database backup guidance.
+- Migration rollback strategy.
+
+Never expose:
+
+- Database passwords.
+- Supabase service-role keys.
+- JWT signing secrets.
+- Agent API keys.
+- Gemini API keys.
+
+Do not put privileged credentials in frontend environment variables.
+
+==================================================
+19. API COMPATIBILITY
+==================================================
+
+Preserve existing API routes wherever possible.
+
+Inspect the existing server.ts before modifying routes.
+
+Do not casually rename endpoints or response properties.
+
+If a change is unavoidable, update all frontend consumers, SDK methods and tests together.
+
+Create complete OpenAPI documentation.
+
+Document:
+
+- Endpoint.
+- Method.
+- Request schema.
+- Response schema.
+- Authentication requirement.
+- Authorization requirement.
+- Error responses.
+
+All API operations must be validated.
+
+Use consistent HTTP status codes.
+
+Add pagination and filtering to large result sets.
+
+==================================================
+20. AUTOMATED TESTING
+==================================================
+
+Create and execute comprehensive tests.
+
+AUTHENTICATION TESTS:
+- Valid registration.
+- Duplicate registration.
+- Invalid password.
+- Login.
+- Logout.
+- Expired access token.
+- Revoked refresh token.
+- Role escalation attempt.
+- Unauthorized administrator operation.
+
+DATABASE TESTS:
+- PostgreSQL connection.
+- Database migrations.
+- Database constraints.
+- Transaction rollback.
+- Organization isolation.
+- Data persistence after restart.
+
+GATEWAY TESTS:
+- Authorized request.
+- Unauthorized request.
+- Invalid agent credentials.
+- Revoked credentials.
+- Paused agent.
+- Quarantined agent.
+- Expired policy.
+- Conflicting policies.
+- Database unavailable.
+- Fail-closed behavior.
+
+APPROVAL TESTS:
+- Approval.
+- Rejection.
+- Expiration.
+- Replay prevention.
+- Payload modification.
+- Unauthorized approval.
+- Double approval.
+
+AUDIT TESTS:
+- Valid chain.
+- Modified event.
+- Deleted event.
+- Reordered events.
+- Invalid checkpoint.
+- Concurrent writes.
+
+RED-TEAM TESTS:
+- All ten attack categories.
+- Correct decision.
+- Correct outcome classification.
+- Correct security metrics.
+
+END-TO-END TESTS:
+
+Test these complete workflows:
+
+1. Register user → Login → Open dashboard.
+2. Register agent → Configure permissions → Execute safe request.
+3. Unauthorized action → Gateway blocks → Audit entry created.
+4. Sensitive action → Approval request → Administrator approves → Original action executes.
+5. Sensitive action → Approval rejected → Operation never executes.
+6. Prompt injection → Detection → Policy enforcement.
+7. Red-team attack → Gateway evaluation → Report generated.
+8. Agent quarantine → Existing credentials rejected.
+9. Modify audit event → Verification identifies tampering.
+10. Restart backend → PostgreSQL data remains available.
+
+Do not claim tests passed unless you actually execute them.
+
+==================================================
+21. DOCKER AND DEPLOYMENT
+==================================================
+
+Improve the existing Docker configuration.
+
+Provide:
+
+- Frontend service.
+- Backend service.
+- PostgreSQL development service or Supabase connection.
+- Redis service if used.
+- Health checks.
+- Persistent database storage for local development.
+- Environment variable configuration.
+- Proper service dependencies.
+
+Support both:
+
+A. Local development with Docker PostgreSQL.
+
+B. Cloud deployment using Supabase PostgreSQL.
+
+Do not force local PostgreSQL and Supabase to run simultaneously.
+
+Provide clear instructions for both modes.
+
+Do not commit real credentials.
+
+Ensure the application starts successfully using the documented commands.
+
+==================================================
+22. DOCUMENTATION
+==================================================
+
+Update README.md with:
+
+1. Project introduction.
+2. Features.
+3. System architecture.
+4. Technology stack.
+5. Folder structure.
+6. Installation instructions.
+7. Environment configuration.
+8. Supabase setup.
+9. Database migrations.
+10. Administrator bootstrap.
+11. Starting frontend and backend.
+12. Running demonstration agents.
+13. Running red-team simulations.
+14. Running tests.
+15. Docker instructions.
+16. Deployment instructions.
+17. API documentation.
+18. Security limitations.
+
+Create:
+
+- .env.example
+- Database schema documentation.
+- API documentation.
+- Architecture diagram.
+- Developer setup guide.
+
+==================================================
+23. DEVELOPMENT EXECUTION STRATEGY
+==================================================
+
+Work in controlled phases.
+
+Do not attempt to change the entire codebase in one uncontrolled operation.
+
+PHASE 1 — CODEBASE AUDIT AND BACKUP
+
+- Inspect all files.
+- Understand existing architecture.
+- Record existing features.
+- Create backup/Git checkpoint.
+- Identify vulnerabilities.
+- Establish a baseline build and test result.
+
+PHASE 2 — AUTHENTICATION FIXES
+
+- Fix public administrator registration.
+- Implement secure bootstrap.
+- Improve authentication.
+- Add role authorization.
+- Add security tests.
+
+PHASE 3 — SUPABASE DATABASE
+
+- Design PostgreSQL schema.
+- Add migrations.
+- Integrate database.
+- Migrate JSON records.
+- Verify data integrity.
+- Implement tenant isolation.
+
+PHASE 4 — BACKEND INTEGRATION
+
+- Connect all API routes.
+- Connect existing frontend.
+- Implement persistence.
+- Fix gateway authorization.
+- Implement transactional workflows.
+
+PHASE 5 — SECURITY HARDENING
+
+- Harden RBAC and ABAC.
+- Harden audit logging.
+- Improve approval security.
+- Improve DLP.
+- Improve agent authentication.
+- Improve quarantine.
+- Implement fail-closed behavior.
+
+PHASE 6 — RED-TEAM AND AI INTEGRATION
+
+- Test all attack scenarios.
+- Integrate real gateway calls.
+- Verify security metrics.
+- Test Gemini fallback.
+- Test Python SDK.
+
+PHASE 7 — FINAL TESTING
+
+- Build frontend.
+- Run TypeScript checks.
+- Run backend tests.
+- Run database tests.
+- Run integration tests.
+- Run security tests.
+- Fix all critical errors.
+
+PHASE 8 — DEPLOYMENT
+
+- Complete Docker setup.
+- Finalize environment configuration.
+- Update README.
+- Prepare demonstration credentials safely.
+- Verify clean installation.
+
+==================================================
+24. NON-NEGOTIABLE RULES
+==================================================
+
+1. NEVER redesign the existing website.
+2. NEVER remove existing working functionality.
+3. NEVER replace real backend logic with fake data.
+4. NEVER expose secrets in frontend code.
+5. NEVER permit public administrator registration.
+6. NEVER allow an AI agent to authorize its own actions.
+7. NEVER bypass the security gateway.
+8. NEVER execute unauthorized operations.
+9. NEVER silently ignore database errors.
+10. NEVER claim a test passed without running it.
+11. NEVER overwrite the original project without a backup.
+12. NEVER change existing API contracts unnecessarily.
+13. NEVER delete historical audit records during migration.
+14. NEVER use a frontend-only kill switch.
+15. NEVER allow organization data leakage.
+16. NEVER silently replace Supabase with JSON persistence.
+17. NEVER leave unfinished TODOs in critical security paths.
+18. NEVER sacrifice security for convenience.
+
+If you encounter an existing bug, fix it with the smallest safe change.
+
+If a feature is already implemented correctly, preserve it.
+
+If a feature is partially implemented, complete it.
+
+If a feature is missing, add it consistently with the existing architecture.
+
+==================================================
+25. DEFINITION OF DONE
+==================================================
+
+The project is considered complete only when all of the following are verified:
+
+[ ] Existing website design is preserved.
+
+[ ] All existing pages still work.
+
+[ ] Registration and login work securely.
+
+[ ] Public users cannot become administrators.
+
+[ ] Administrator bootstrap works securely.
+
+[ ] Supabase PostgreSQL is connected.
+
+[ ] JSON data migration works.
+
+[ ] Data persists after server restart.
+
+[ ] Organization isolation works.
+
+[ ] Agent registration works.
+
+[ ] Agent authentication works.
+
+[ ] RBAC and ABAC work.
+
+[ ] Gateway intercepts actual agent requests.
+
+[ ] Unauthorized actions are blocked.
+
+[ ] Human approval works end to end.
+
+[ ] Approval replay is prevented.
+
+[ ] Audit chain verification works.
+
+[ ] Tampering is detected.
+
+[ ] Red-team tests use the real gateway.
+
+[ ] Attack metrics are calculated correctly.
+
+[ ] DLP works.
+
+[ ] Agent quarantine works.
+
+[ ] Emergency kill switch works.
+
+[ ] Python SDK communicates with the gateway.
+
+[ ] Gemini integration works with fallback.
+
+[ ] Dashboard displays real database-backed data.
+
+[ ] Real-time events work securely.
+
+[ ] Docker configuration works.
+
+[ ] Production configuration is documented.
+
+[ ] TypeScript compilation succeeds.
+
+[ ] Frontend build succeeds.
+
+[ ] Automated tests pass.
+
+[ ] README is complete.
+
+==================================================
+26. FINAL EXECUTION INSTRUCTION
+==================================================
+
+START WORK IMMEDIATELY.
+
+Do not respond with only a project plan.
+
+Do not provide theoretical explanations instead of implementation.
+
+Actually inspect, edit, create and test files in the available project environment.
+
+After each phase:
+
+- Summarize changes.
+- List modified files.
+- Report tests executed.
+- Report actual results.
+- Identify remaining issues.
+
+If you encounter an environment limitation, do not pretend it is resolved. Implement what is possible and provide precise instructions for the remaining steps.
+
+Prioritize the following above all other tasks:
+
+1. Preserve the current website.
+2. Fix the authentication vulnerability.
+3. Integrate Supabase PostgreSQL.
+4. Complete actual backend persistence.
+5. Secure the gateway.
+6. Complete end-to-end workflows.
+7. Validate the red-team simulator.
+8. Test everything.
+
+FINAL GOAL:
+
+Transform the EXISTING AGENTFENCE project into a fully functional, secure, professionally engineered AI Agent Security Platform.
+
+The result must be suitable for:
+
+- BE CSE major project evaluation.
+- Live faculty demonstration.
+- Technical interviews.
+- Cybersecurity research demonstrations.
+- AI security hackathons.
+- Portfolio presentation.
+
+DO NOT BUILD A DIFFERENT WEBSITE.
+
+COMPLETE AND HARDEN THE WEBSITE THAT ALREADY EXISTS.
+
+Preserve its identity. Improve its engineering. Make every important feature genuinely work.

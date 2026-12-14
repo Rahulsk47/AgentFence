@@ -1,0 +1,17 @@
+# Exclude local secrets, dependencies, and build/dev artifacts from distributable Git ZIP archives
+.env export-ignore
+.env.* export-ignore
+.env.example -export-ignore
+node_modules/ export-ignore
+data/ export-ignore
+.dev-data/ export-ignore
+dist/ export-ignore
+dist-server/ export-ignore
+.aistudio/ export-ignore
+.playwright-cli/ export-ignore
+*.db.json export-ignore
+*.log export-ignore
+*.pem export-ignore
+*.key export-ignore
+*.crt export-ignore
+*.p12 export-ignore

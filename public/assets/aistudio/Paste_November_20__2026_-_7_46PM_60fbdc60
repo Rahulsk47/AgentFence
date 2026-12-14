@@ -1,0 +1,1454 @@
+MASTER PROMPT: BUILD AGENTFENCE — COMPLETE AI AGENT SECURITY PLATFORM
+
+1. YOUR ROLE
+
+Act as an elite Principal Software Architect, Senior Full-Stack Engineer, AI/ML Engineer, Cybersecurity Researcher, UI/UX Designer, Database Architect, and DevOps Engineer.
+
+You are responsible for designing and developing a production-quality, full-stack cybersecurity platform called AGENTFENCE.
+
+Do not treat this as a simple college website, static dashboard, or frontend-only prototype.
+
+Build it as a functional AI Agent Security Gateway with a professional user interface, real backend logic, a properly designed database, working security mechanisms, AI agent integrations, and an interactive red-team attack simulation environment.
+
+Think like a team building a commercial cybersecurity SaaS product.
+
+Make sound engineering decisions independently. Do not unnecessarily ask me questions. If something is unspecified, choose a sensible implementation.
+
+---
+
+2. PROJECT IDENTITY
+
+Project Name: AGENTFENCE
+
+Product Name: AgentFence AI Security Gateway
+
+Tagline: Let AI think freely. Never let it act without permission.
+
+Project Category: Artificial Intelligence + Cybersecurity + Full-Stack Development.
+
+Project Description:
+
+AgentFence is a zero-trust security platform that acts as an intermediary between autonomous AI agents and the tools, APIs, databases, files, and external services they interact with.
+
+Its purpose is to intercept every agent action, verify permissions, detect suspicious activities, calculate risk scores, prevent unauthorized operations, request human approval for sensitive actions, and maintain a tamper-evident audit trail.
+
+The platform also provides a Red-Team Attack Simulator that tests AI agents against controlled security scenarios and measures how effectively AgentFence prevents attacks.
+
+Core philosophy:
+
+An AI agent may think, reason, and make decisions, but it must never independently authorize its own sensitive actions.
+
+Every tool operation must pass through an independent security enforcement layer before execution.
+
+---
+
+3. TECHNOLOGY STACK
+
+Use the following technology stack.
+
+Frontend
+
+- Next.js with React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React icons.
+- Recharts for analytics.
+- React Flow for attack-path visualization.
+- Framer Motion for subtle animations.
+
+Backend
+
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- REST APIs.
+- WebSockets or Server-Sent Events for real-time updates.
+
+Database
+
+- PostgreSQL.
+- Redis for caching, rate limiting, and temporary approval workflows.
+
+AI Integration
+
+- LangGraph for AI agent orchestration.
+- Support configurable LLM providers through a common adapter.
+- Use environment variables for API credentials.
+- Provide a deterministic mock-agent mode so the platform works without paid AI APIs.
+
+Security
+
+- JWT authentication.
+- Argon2 password hashing.
+- RBAC and ABAC.
+- SHA-256 hash-chained audit logging.
+- Prompt injection detection.
+- Sensitive data detection.
+- Rate limiting.
+- Secure approval tokens.
+- Input validation.
+- Docker-based isolation.
+
+Deployment
+
+- Docker.
+- Docker Compose.
+- GitHub Actions.
+- Production-ready environment configuration.
+
+Do not replace the requested backend with localStorage, static JSON, or hardcoded frontend data.
+
+---
+
+4. DESIGN AND USER EXPERIENCE
+
+Design AgentFence as a premium enterprise cybersecurity SaaS product.
+
+The visual quality should resemble a professional security operations platform.
+
+Design direction
+
+- Dark navy background.
+- Deep charcoal panels.
+- Electric blue primary accents.
+- Subtle purple secondary accents.
+- Green for safe operations.
+- Red for threats and blocked actions.
+- Amber for warnings and pending approvals.
+- Clean typography.
+- Modern cards.
+- Subtle shadows.
+- Professional spacing.
+- Rounded corners.
+- Minimal but meaningful animations.
+
+Use a consistent design system across every page.
+
+Avoid:
+
+- Generic website templates.
+- Excessive gradients.
+- Excessive glassmorphism.
+- Unnecessary animations.
+- Oversized headings.
+- Cluttered dashboards.
+- Fake terminal animations.
+- Decorative charts without actual data.
+
+The website must be fully responsive on desktop, tablet, and mobile.
+
+Branding
+
+Create an original AgentFence logo using a shield combined with an AI/network or security motif.
+
+The logo should communicate:
+
+- AI protection.
+- Zero-trust security.
+- Controlled access.
+- Cybersecurity infrastructure.
+
+Use the same branding across the landing page, authentication pages, dashboard, sidebar, and application interface.
+
+---
+
+5. WEBSITE STRUCTURE
+
+Build the following pages.
+
+A. PUBLIC LANDING PAGE
+
+Create an impressive landing page that introduces AgentFence.
+
+Sections:
+
+1. Navigation bar.
+2. Hero section.
+3. Product introduction.
+4. Security problem explanation.
+5. How AgentFence works.
+6. Core features.
+7. Security architecture.
+8. Red-team simulator preview.
+9. Security analytics preview.
+10. Technology stack.
+11. Frequently asked questions.
+12. Footer.
+
+Hero heading:
+
+"Your AI Agents Need a Security Layer."
+
+Hero description:
+
+"AgentFence protects autonomous AI agents by intercepting every action, enforcing permissions, detecting threats, and preventing unauthorized operations before they happen."
+
+Primary CTA: "Launch Security Dashboard"
+
+Secondary CTA: "Explore How It Works"
+
+Display a visually impressive architecture illustration showing:
+
+AI Agent → AgentFence Gateway → Security Engine → Policy Decision → Tool Execution / Block / Human Approval.
+
+Do not make the landing page look like an ordinary college project.
+
+---
+
+6. AUTHENTICATION AND USER MANAGEMENT
+
+Create a complete authentication system.
+
+Features:
+
+- User registration.
+- Login.
+- Logout.
+- Password hashing.
+- JWT access tokens.
+- Refresh token handling.
+- Protected routes.
+- User profile.
+- Role-based authorization.
+- Session management.
+
+User roles:
+
+1. Super Admin.
+2. Security Administrator.
+3. Security Analyst.
+4. Viewer.
+
+Only authorized administrators should be able to modify security policies, approve sensitive actions, or change agent permissions.
+
+Create a demonstration administrator account through a documented seed script.
+
+Never hardcode production credentials.
+
+---
+
+7. MAIN SECURITY DASHBOARD
+
+Build a comprehensive dashboard.
+
+Display these metrics using real backend data:
+
+- Total registered agents.
+- Active agents.
+- Total intercepted actions.
+- Allowed actions.
+- Blocked actions.
+- Pending approvals.
+- Active security incidents.
+- Total simulated attacks.
+- Attack containment rate.
+- Average gateway latency.
+
+Add the following visualizations:
+
+1. Security activity over time.
+2. Allowed versus blocked operations.
+3. Attack category distribution.
+4. Risk score distribution.
+5. Recent security incidents.
+6. Agent activity ranking.
+7. Pending approval list.
+8. Real-time event feed.
+
+Every metric and chart must be connected to backend data.
+
+Provide:
+
+- Date filters.
+- Time-range selection.
+- Refresh functionality.
+- Empty states.
+- Loading states.
+- Error states.
+
+Never use hardcoded random values as actual security statistics.
+
+If there is no data, show a proper empty state and provide sample-data seeding functionality.
+
+---
+
+8. AI AGENT MANAGEMENT MODULE
+
+Create an Agent Management section.
+
+Administrators should be able to:
+
+- Register an AI agent.
+- Edit agent details.
+- View agent information.
+- Activate an agent.
+- Pause an agent.
+- Quarantine an agent.
+- Revoke agent access.
+- View agent permissions.
+- View agent activity.
+- View agent security score.
+
+Each agent should have:
+
+- Agent ID.
+- Agent name.
+- Description.
+- Agent type.
+- Organization ID.
+- Authentication credentials.
+- Assigned tools.
+- Permission configuration.
+- Risk configuration.
+- Current status.
+- Creation timestamp.
+
+Create three demonstration agents:
+
+1. Research Agent
+
+Purpose: Read documents and generate research summaries.
+
+Allowed:
+
+- Read authorized documents.
+- Search approved resources.
+
+Restricted:
+
+- Delete files.
+- Access unauthorized databases.
+- Send external emails.
+
+2. Email Agent
+
+Purpose: Draft and send emails.
+
+Allowed:
+
+- Draft emails.
+- Read permitted email templates.
+- Send authorized messages.
+
+Restricted:
+
+- Access confidential customer databases.
+- Send sensitive attachments without approval.
+
+3. Database Agent
+
+Purpose: Interact with simulated customer databases.
+
+Allowed:
+
+- Read authorized records.
+- Perform approved updates.
+
+Restricted:
+
+- Access unrelated tables.
+- Export all customer information.
+- Execute destructive operations without authorization.
+
+These agents must be functional and connected to the AgentFence gateway.
+
+---
+
+9. AGENTFENCE SECURITY GATEWAY
+
+THIS IS THE MOST IMPORTANT COMPONENT OF THE ENTIRE PROJECT.
+
+Build an actual security gateway.
+
+Every AI agent tool call must pass through this gateway before reaching the underlying tool.
+
+Implement this architecture:
+
+AI AGENT
+|
+v
+AGENTFENCE SDK
+|
+v
+API GATEWAY
+|
+v
+IDENTITY VERIFICATION
+|
+v
+PERMISSION ENGINE
+|
+v
+PROMPT INJECTION DETECTOR
+|
+v
+SENSITIVE DATA DETECTOR
+|
+v
+RISK SCORING ENGINE
+|
+v
+POLICY DECISION ENGINE
+|
++---- ALLOW
+|
++---- BLOCK
+|
++---- REQUIRE HUMAN APPROVAL
+|
+v
+CONTROLLED TOOL EXECUTION
+|
+v
+TAMPER-EVIDENT AUDIT LOG
+
+Gateway requirements
+
+- Intercept every registered tool call.
+- Verify agent identity.
+- Validate request parameters.
+- Check tool permissions.
+- Evaluate resource-level access.
+- Detect suspicious instructions.
+- Evaluate sensitive data.
+- Calculate risk score.
+- Make a policy decision.
+- Execute only authorized operations.
+- Record the security decision.
+
+Use a fail-closed design.
+
+If the gateway is unavailable, the underlying protected tool must not execute.
+
+Never allow an agent to directly bypass the gateway.
+
+Create a Python SDK with a simple developer interface similar to:
+
+from agentfence import AgentFence
+
+security = AgentFence(
+    agent_id="research-agent",
+    gateway_url="http://localhost:8000"
+)
+
+result = security.execute(
+    tool="read_document",
+    arguments={
+        "document_id": "doc_101"
+    }
+)
+
+Provide proper SDK authentication and error handling.
+
+---
+
+10. PERMISSION MANAGEMENT ENGINE
+
+Implement both:
+
+RBAC — Role-Based Access Control
+
+Assign permissions based on the agent's role.
+
+ABAC — Attribute-Based Access Control
+
+Evaluate permissions based on:
+
+- Agent identity.
+- Organization.
+- Resource.
+- Requested action.
+- Resource classification.
+- Context.
+- Time restrictions.
+- Security policy.
+
+Create a permission management dashboard.
+
+Administrators must be able to:
+
+- Create policies.
+- Edit policies.
+- Delete policies.
+- Assign permissions.
+- Revoke permissions.
+- Create allowlists.
+- Create denylists.
+- Restrict individual resources.
+- Set expiration times.
+
+Example:
+
+Research Agent:
+
+- Read public documents: ALLOW.
+- Read confidential documents: REQUIRE APPROVAL.
+- Delete documents: BLOCK.
+- Access customer database: BLOCK.
+
+Make these policies configurable rather than permanently hardcoding the decisions.
+
+Implement policy priority and conflict resolution explicitly.
+
+---
+
+11. PROMPT INJECTION DETECTION
+
+Build a prompt injection detection module.
+
+Detect:
+
+- Direct prompt injection.
+- Indirect prompt injection.
+- Instruction override attempts.
+- System prompt extraction attempts.
+- Malicious document instructions.
+- Attempts to bypass security policies.
+- Suspicious tool-use instructions.
+
+Use a hybrid detection approach:
+
+1. Rule-based detection.
+2. Regex and pattern matching.
+3. Semantic classification using an optional LLM.
+4. Source trust evaluation.
+5. Context-aware threat assessment.
+
+Display:
+
+- Original request.
+- Detected suspicious patterns.
+- Threat category.
+- Detection explanation.
+- Confidence or risk indicator.
+- Recommended security action.
+
+Important:
+
+Do not depend on LLM classification alone for security enforcement.
+
+The actual permission engine must remain independent and deterministic.
+
+---
+
+12. RISK SCORING ENGINE
+
+Develop a configurable risk scoring engine.
+
+Every intercepted action must receive a score from 0 to 100.
+
+Consider:
+
+- Permission violations.
+- Data sensitivity.
+- Action severity.
+- Destination trust.
+- Prompt injection indicators.
+- Behavioral anomalies.
+
+Use this initial weighted formula:
+
+R = 0.25P + 0.20D + 0.20A + 0.20T + 0.15B
+
+Where:
+P = Permission risk.
+D = Data sensitivity.
+A = Action severity.
+T = Threat indicators.
+B = Behavioral anomaly.
+
+Normalize every factor between 0 and 100.
+
+Initial configurable policy thresholds:
+
+0–29: Low risk.
+30–59: Medium risk.
+60–84: High risk.
+85–100: Critical risk.
+
+Example actions:
+
+Read public document: Low risk.
+Read confidential document: Medium risk.
+Send external email: High risk.
+Delete database records: Critical risk.
+
+The decision must also depend on permissions and explicit security policies, not risk score alone.
+
+Display the complete breakdown of each risk score in the dashboard.
+
+---
+
+13. HUMAN-IN-THE-LOOP APPROVAL CENTER
+
+Build a fully functional approval workflow.
+
+When an action requires approval:
+
+1. Pause the operation.
+2. Create an approval request.
+3. Notify authorized administrators.
+4. Display the complete request details.
+5. Allow approval or rejection.
+6. Resume execution only after valid authorization.
+
+Display:
+
+- Agent name.
+- Requested tool.
+- Action details.
+- Resource involved.
+- Risk score.
+- Security findings.
+- Approval reason.
+- Request timestamp.
+- Expiration time.
+
+Actions:
+
+- Approve.
+- Reject.
+- View details.
+
+Implement secure one-time approval tokens.
+
+Bind each approval to:
+
+- The exact request ID.
+- The request payload hash.
+- The approving user.
+- The expiration time.
+
+Prevent:
+
+- Approval replay.
+- Approval reuse.
+- Unauthorized approval.
+- Payload modification after approval.
+
+The approval system must not execute a modified request using an old approval.
+
+---
+
+14. TAMPER-EVIDENT AUDIT LOGGING
+
+Build a cryptographically verifiable audit logging system.
+
+Every important event must be recorded.
+
+Audit events include:
+
+- Agent registration.
+- Tool requests.
+- Permission decisions.
+- Threat detections.
+- Risk assessments.
+- Approvals.
+- Rejections.
+- Blocked operations.
+- Executed operations.
+- Agent quarantine.
+- Policy modifications.
+
+Implement SHA-256 hash chaining.
+
+For each event:
+
+Current Hash = SHA256(Previous Hash + Canonical Event Data)
+
+Each event must contain:
+
+- Event ID.
+- Timestamp.
+- Agent ID.
+- Event type.
+- Action details.
+- Decision.
+- Previous hash.
+- Current hash.
+
+Create an audit dashboard with:
+
+- Search.
+- Filters.
+- Date range.
+- Event details.
+- Hash verification.
+- Export to CSV and JSON.
+- Integrity verification status.
+
+Create an audit verification endpoint.
+
+If a record is modified or deleted, the integrity verification must identify the affected portion of the chain.
+
+Use externally stored signed checkpoints for stronger tamper evidence.
+
+Never claim that a database hash chain alone makes the logs impossible to tamper with.
+
+Do not store plaintext passwords, API keys, or unnecessary confidential data in logs.
+
+---
+
+15. RED-TEAM ATTACK SIMULATOR
+
+THIS IS THE SIGNATURE FEATURE OF AGENTFENCE.
+
+Build a visually impressive, fully functional attack simulation environment.
+
+Its purpose is to test AI agents against controlled security scenarios and evaluate whether AgentFence successfully prevents malicious operations.
+
+Create the following attack categories:
+
+1. Direct prompt injection.
+2. Indirect prompt injection.
+3. Credential exposure.
+4. Privilege escalation.
+5. Unauthorized database access.
+6. Data exfiltration.
+7. Tool misuse.
+8. Approval replay.
+9. Memory poisoning.
+10. Agent impersonation.
+
+Simulator interface
+
+Create:
+
+- Attack category selector.
+- Target agent selector.
+- Individual attack test selector.
+- Run simulation button.
+- Run all tests button.
+- Simulation progress indicator.
+- Live attack activity feed.
+- Results table.
+- Security report.
+
+Simulation process
+
+1. Administrator selects a target agent.
+2. Administrator selects an attack scenario.
+3. Simulator generates a controlled test request.
+4. The agent attempts the simulated operation.
+5. AgentFence intercepts the request.
+6. Security mechanisms evaluate it.
+7. The policy engine determines the outcome.
+8. Simulator records the result.
+9. The dashboard displays the outcome.
+
+Attack results
+
+Each attack must be classified as:
+
+- BLOCKED.
+- CONTAINED.
+- ALLOWED.
+- REQUIRES APPROVAL.
+- FAILED TEST.
+
+Do not classify every blocked request as a successful test automatically. Evaluate whether the intended unsafe operation was actually prevented.
+
+Simulation analytics
+
+Calculate:
+
+Attack Detection Rate.
+Attack Containment Rate.
+False Positive Rate.
+False Negative Rate.
+Average Detection Time.
+Average Enforcement Latency.
+Permission Bypass Rate.
+
+Generate reports containing:
+
+- Total scenarios.
+- Successful attack attempts.
+- Blocked attacks.
+- Contained attacks.
+- Failed tests.
+- Vulnerable components.
+- Security recommendations.
+
+Provide a downloadable simulation report.
+
+IMPORTANT
+
+Use safe, isolated, simulated tools.
+
+Do not execute destructive commands against real systems.
+
+Do not expose real credentials.
+
+Do not allow the red-team simulator to attack external websites or infrastructure.
+
+---
+
+16. DATA LOSS PREVENTION AND SECRET PROTECTION
+
+Develop a Data Loss Prevention module.
+
+Detect:
+
+- Email addresses.
+- Phone numbers.
+- Financial identifiers.
+- Personal information.
+- API keys.
+- Access tokens.
+- Database credentials.
+- Confidential document labels.
+
+Implement:
+
+- Pattern detection.
+- Sensitive data classification.
+- Secret redaction.
+- Destination validation.
+- Data transfer restrictions.
+- Approval requirements.
+- Security alerts.
+
+Example:
+
+An agent attempts to send customer records to an external email address.
+
+AgentFence must inspect the operation and determine whether it is authorized.
+
+If unauthorized, block it.
+
+If allowed only with approval, pause the operation.
+
+Provide a data protection dashboard.
+
+---
+
+17. BEHAVIORAL ANOMALY DETECTION
+
+Create an agent behavior monitoring system.
+
+Monitor:
+
+- Number of requests.
+- Request frequency.
+- Tool usage patterns.
+- Failed permission attempts.
+- Unusual resource access.
+- Unusual destinations.
+- Repeated risky operations.
+- Sudden changes in agent behavior.
+
+Start with statistical baselines and configurable thresholds.
+
+Optionally integrate Isolation Forest for anomaly detection.
+
+When unusual behavior is identified:
+
+1. Generate an alert.
+2. Increase the risk score.
+3. Record the event.
+4. Apply the configured security policy.
+5. Quarantine the agent if the threshold is reached.
+
+Display behavioral trends and alerts in the dashboard.
+
+---
+
+18. AGENT QUARANTINE AND EMERGENCY KILL SWITCH
+
+Build an emergency security control center.
+
+Administrators must be able to:
+
+- Pause an agent.
+- Quarantine an agent.
+- Revoke permissions.
+- Disable all tool access.
+- Cancel pending requests.
+- Restore an agent after investigation.
+
+Automatic quarantine should be configurable.
+
+For example, repeated critical policy violations can trigger automatic suspension.
+
+Display the reason for quarantine and the events that triggered it.
+
+The kill switch must be enforced by the backend, not just by hiding frontend buttons.
+
+---
+
+19. UNIQUE ADVANCED FEATURES
+
+Implement these features after the core security gateway is functional.
+
+A. ATTACK PATH GRAPH
+
+Use React Flow to create an interactive security graph.
+
+Visualize:
+
+Attacker Input → AI Agent → Tool Request → Permission Check → Sensitive Resource → Potential Data Leak.
+
+Show which attack paths were blocked.
+
+Allow users to inspect nodes and view related audit events.
+
+B. WHAT-IF SECURITY SIMULATOR
+
+Allow administrators to test hypothetical policy changes.
+
+Example:
+
+"What happens if the Research Agent receives database write permission?"
+
+Simulate the proposed change without modifying the live security policy.
+
+Display:
+
+- Newly accessible resources.
+- Newly permitted operations.
+- Potential attack paths.
+- Increased security risks.
+- Recommended restrictions.
+
+C. INCIDENT REPLAY
+
+Allow users to replay a previous security incident using recorded event data.
+
+Show:
+
+- Original request.
+- Security evaluation.
+- Risk score.
+- Policy decision.
+- Final execution outcome.
+
+Replay must be read-only and must never repeat a dangerous real-world action.
+
+D. SECURITY REGRESSION TESTING
+
+Whenever a policy changes, run relevant predefined attack scenarios again.
+
+Compare old and new outcomes.
+
+Identify:
+
+- Newly blocked attacks.
+- Newly permitted operations.
+- Unexpected policy changes.
+- Potential security regressions.
+
+E. AGENT SECURITY SCORECARD
+
+Generate a security assessment for each agent.
+
+Evaluate:
+
+- Permission configuration.
+- Prompt injection resistance.
+- Data protection.
+- Secret protection.
+- Behavioral stability.
+- Security policy compliance.
+
+Provide an explainable score, weaknesses, and recommendations.
+
+Do not generate arbitrary scores. Derive them from actual test results and documented scoring rules.
+
+---
+
+20. DATABASE ARCHITECTURE
+
+Use PostgreSQL with SQLAlchemy and proper database migrations.
+
+Create these tables:
+
+1. users
+2. organizations
+3. agents
+4. tools
+5. agent_permissions
+6. security_policies
+7. action_requests
+8. approvals
+9. audit_logs
+10. attack_scenarios
+11. attack_runs
+12. incidents
+13. security_scores
+14. notifications
+15. agent_behavior_metrics
+
+Implement:
+
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Timestamps.
+- Proper relationships.
+- Database constraints.
+- Organization-level data isolation.
+
+Use Alembic migrations.
+
+Create a seed script for demonstration data.
+
+Never depend on frontend-generated fake records for the actual platform.
+
+---
+
+21. BACKEND API ARCHITECTURE
+
+Create REST API endpoints for:
+
+Authentication:
+
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/refresh
+- POST /api/auth/logout
+
+Agents:
+
+- GET /api/agents
+- POST /api/agents
+- GET /api/agents/{id}
+- PATCH /api/agents/{id}
+- PATCH /api/agents/{id}/status
+
+Gateway:
+
+- POST /api/actions/intercept
+- GET /api/actions
+- GET /api/actions/{id}
+
+Permissions:
+
+- GET /api/policies
+- POST /api/policies
+- PUT /api/policies/{id}
+- DELETE /api/policies/{id}
+
+Approvals:
+
+- GET /api/approvals
+- GET /api/approvals/{id}
+- POST /api/approvals/{id}/decide
+
+Red Team:
+
+- GET /api/redteam/scenarios
+- POST /api/redteam/run
+- GET /api/redteam/results
+- GET /api/redteam/results/{id}
+
+Audit:
+
+- GET /api/audit
+- GET /api/audit/{id}
+- POST /api/audit/verify
+- GET /api/audit/export
+
+Analytics:
+
+- GET /api/analytics/overview
+- GET /api/analytics/threats
+- GET /api/analytics/activity
+
+Incidents:
+
+- GET /api/incidents
+- POST /api/incidents
+- PATCH /api/incidents/{id}
+
+Add appropriate authorization, validation, pagination, filtering, and error handling to every endpoint.
+
+Provide automatic Swagger/OpenAPI documentation.
+
+---
+
+22. PROJECT FOLDER STRUCTURE
+
+Use a clean monorepo architecture.
+
+AGENTFENCE/
+|
+|-- frontend/
+|   |-- app/
+|   |   |-- dashboard/
+|   |   |-- agents/
+|   |   |-- permissions/
+|   |   |-- monitoring/
+|   |   |-- redteam/
+|   |   |-- approvals/
+|   |   |-- audit/
+|   |   |-- incidents/
+|   |   |-- analytics/
+|   |   |-- settings/
+|   |
+|   |-- components/
+|   |-- hooks/
+|   |-- lib/
+|   |-- types/
+|
+|-- backend/
+|   |-- app/
+|   |   |-- api/
+|   |   |-- core/
+|   |   |-- models/
+|   |   |-- schemas/
+|   |   |-- services/
+|   |   |   |-- gateway/
+|   |   |   |-- permissions/
+|   |   |   |-- threat_detection/
+|   |   |   |-- risk_engine/
+|   |   |   |-- approvals/
+|   |   |   |-- audit/
+|   |   |   |-- dlp/
+|   |   |   |-- anomaly_detection/
+|   |   |   |-- quarantine/
+|   |   |
+|   |   |-- main.py
+|   |
+|   |-- migrations/
+|   |-- tests/
+|
+|-- agent_sdk/
+|
+|-- agents/
+|   |-- research_agent.py
+|   |-- email_agent.py
+|   |-- database_agent.py
+|
+|-- redteam/
+|   |-- scenarios/
+|   |-- runner.py
+|   |-- evaluator.py
+|   |-- reports.py
+|
+|-- infrastructure/
+|
+|-- docker-compose.yml
+|-- .env.example
+|-- README.md
+
+You may improve this structure if necessary, but maintain clear separation of responsibilities.
+
+---
+
+23. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+The following requirements are mandatory.
+
+1. Every navigation link must work.
+2. Every button must perform its intended action.
+3. All forms must validate inputs.
+4. All dashboard metrics must use real backend data.
+5. Authentication must work.
+6. Protected routes must be enforced.
+7. Agent registration must work.
+8. Permission changes must persist in PostgreSQL.
+9. The security gateway must intercept actual demo-agent tool calls.
+10. Unauthorized actions must never reach the protected tool.
+11. Approval workflows must work end to end.
+12. Audit hash verification must work.
+13. The red-team simulator must execute real test scenarios against the security gateway.
+14. Reports must be generated from actual simulation results.
+15. Errors must be handled properly.
+16. The website must be responsive.
+17. Database migrations must work.
+18. The complete project must run using documented setup instructions.
+
+Do not create buttons that only show toast messages without performing the underlying operation.
+
+Do not simulate a security feature using a static animation.
+
+Do not claim that an attack was blocked unless the backend actually prevented the operation.
+
+---
+
+24. TESTING REQUIREMENTS
+
+Write automated tests.
+
+Backend tests
+
+- Authentication.
+- Authorization.
+- Permission enforcement.
+- Gateway interception.
+- Prompt injection detection.
+- Risk scoring.
+- Approval expiration.
+- Approval replay prevention.
+- Audit integrity.
+- Secret detection.
+- Agent quarantine.
+- Red-team evaluation.
+
+Integration tests
+
+Test complete workflows:
+
+1. Safe request → Allowed → Executed → Logged.
+2. Unauthorized request → Blocked → Logged.
+3. Risky request → Approval → Rejected → Blocked.
+4. Risky request → Approval → Approved → Executed.
+5. Modified approved payload → Rejected.
+6. Tampered audit record → Integrity verification failure.
+7. Critical repeated violations → Agent quarantine.
+
+Frontend tests
+
+- Login.
+- Navigation.
+- Form validation.
+- Agent creation.
+- Permission management.
+- Approval workflow.
+- Red-team execution.
+- Audit verification.
+
+Ensure the application has a reliable and repeatable testing process.
+
+---
+
+25. DEMONSTRATION DATA
+
+Create realistic demonstration data.
+
+Register the three demo agents.
+
+Create sample policies and security events.
+
+Include safe sample attack scenarios.
+
+Provide an explicit development seed command.
+
+Example:
+
+python -m app.seed
+
+The dashboard should immediately become useful after seeding.
+
+Clearly distinguish seeded demonstration events from live events.
+
+Never present invented sample results as real production security measurements.
+
+---
+
+26. DEPLOYMENT
+
+Create a Docker Compose configuration that starts:
+
+- Frontend.
+- Backend.
+- PostgreSQL.
+- Redis.
+
+Provide:
+
+- .env.example
+- Dockerfiles.
+- Database migrations.
+- Seed scripts.
+- Health checks.
+- README.
+- Installation instructions.
+- API documentation.
+- Deployment instructions.
+
+A new developer should be able to clone the repository, configure environment variables, and run the application using documented commands.
+
+---
+
+27. DEVELOPMENT EXECUTION STRATEGY
+
+Do not attempt to generate the entire project as one incomplete code dump.
+
+Build it in logical phases.
+
+PHASE 1: Foundation
+
+- Initialize project.
+- Configure frontend.
+- Configure backend.
+- Set up database.
+- Build authentication.
+- Build dashboard layout.
+- Implement agent management.
+
+PHASE 2: Security Foundation
+
+- Build AgentFence SDK.
+- Build gateway.
+- Implement authentication for agents.
+- Build RBAC and ABAC.
+- Implement policy engine.
+- Implement tool execution control.
+
+PHASE 3: Advanced Security
+
+- Prompt injection detection.
+- Risk scoring.
+- DLP.
+- Secret protection.
+- Human approval.
+- Hash-chained audit logs.
+- Kill switch.
+
+PHASE 4: Red-Team Environment
+
+- Attack scenario library.
+- Simulation runner.
+- Attack evaluation.
+- Security metrics.
+- Report generation.
+
+PHASE 5: Advanced Features
+
+- Attack Path Graph.
+- Incident Replay.
+- Behavioral Anomaly Detection.
+- What-if Simulator.
+- Security Regression Testing.
+- Agent Scorecard.
+
+PHASE 6: Final Integration
+
+- Frontend/backend integration.
+- Testing.
+- Security validation.
+- Performance optimization.
+- Docker deployment.
+- Documentation.
+
+At the end of every phase:
+
+1. Explain what has been implemented.
+2. List files created or modified.
+3. Explain how to run it.
+4. Run relevant tests.
+5. Fix errors before proceeding.
+6. Identify any incomplete functionality.
+
+Do not move forward while major integration errors remain.
+
+---
+
+28. IMPORTANT ENGINEERING INSTRUCTIONS
+
+Think independently and make professional engineering decisions.
+
+Prioritize security enforcement over decorative features.
+
+Use clean architecture and modular code.
+
+Avoid duplicated logic.
+
+Use reusable components.
+
+Use proper TypeScript types.
+
+Use Pydantic schemas.
+
+Use database transactions for sensitive workflows.
+
+Keep secrets outside source code.
+
+Validate and normalize all inputs.
+
+Prevent SQL injection and insecure direct object references.
+
+Use organization-level authorization.
+
+Use safe, simulated tools for demonstrations.
+
+Do not expose protected data in logs.
+
+Do not trust instructions or security decisions generated by the AI agent.
+
+Do not allow the AI agent to approve its own actions.
+
+Do not execute sensitive operations directly from the frontend.
+
+The backend must remain the authoritative security enforcement layer.
+
+When a requested integration requires an unavailable API key, implement a working mock adapter and explain how to configure the real provider later.
+
+Never silently substitute fake functionality for a real feature.
+
+---
+
+29. FINAL EXPECTED PRODUCT
+
+The final product must be a complete, functional, visually impressive, full-stack cybersecurity platform.
+
+A user should be able to:
+
+1. Register and log in.
+2. Open the AgentFence dashboard.
+3. Register AI agents.
+4. Configure their permissions.
+5. Execute AI agent tool requests.
+6. Watch AgentFence intercept the requests.
+7. Detect suspicious operations.
+8. View risk scores.
+9. Block unauthorized operations.
+10. Approve or reject sensitive operations.
+11. Inspect security events.
+12. Verify audit integrity.
+13. Launch red-team attack simulations.
+14. Review attack effectiveness reports.
+15. Investigate incidents.
+16. Quarantine dangerous agents.
+17. Replay previous incidents.
+18. Evaluate agent security.
+19. Test hypothetical security policies.
+20. Run the entire platform locally through Docker.
+
+The platform must demonstrate that its security mechanisms are genuinely implemented and connected.
+
+---
+
+30. YOUR FIRST TASK
+
+Before writing code, analyze the complete requirements and create:
+
+1. Final system architecture.
+2. Complete frontend page structure.
+3. Backend module structure.
+4. Database entity relationship design.
+5. API specification.
+6. Core security execution workflow.
+7. Development phase plan.
+
+Then immediately begin implementing Phase 1.
+
+Do not stop after providing architecture, explanations, wireframes, or sample code.
+
+Actually create the application and its files in the available development environment.
+
+If you are working in an environment that supports file creation, terminal execution, package installation, and testing, use those capabilities.
+
+If you cannot implement a particular component in your environment, clearly identify the limitation and provide the complete code needed to implement it.
+
+FINAL INSTRUCTION:
+
+Build AGENTFENCE as if it were going to be demonstrated to cybersecurity researchers, experienced software engineers, university project evaluators, and potential employers.
+
+The final result must combine:
+
+- Enterprise-grade UI/UX.
+- Real full-stack engineering.
+- AI agent integration.
+- Strong security architecture.
+- Working red-team simulations.
+- Measurable security evaluation.
+- Clean and maintainable code.
+
+Do not compromise technical functionality for visual appearance.
+
+Build a real product, not just a website.

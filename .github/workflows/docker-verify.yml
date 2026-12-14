@@ -1,0 +1,95 @@
+name: AgentFence Verification & Docker Builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-postgres-rls:
+    name: Build, Lint, Unit, Integration & PostgreSQL RLS
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_disposable_pg_password
+          POSTGRES_DB: agentfence_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d agentfence_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript type check
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Integration tests
+        run: npm run test:integration
+
+      - name: PostgreSQL RLS & Audit Immutability tests
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres:ci_disposable_pg_password@127.0.0.1:5432/agentfence_test
+          TEST_POSTGRES_ALLOW_DESTRUCTIVE: '1'
+        run: npm run test:postgres
+
+      - name: Production build
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+  docker-compose-builds:
+    name: Docker Image & Compose Profile Builds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build production Docker image directly
+        run: docker build -f docker/production.dockerfile -t agentfence:prod .
+
+      - name: Validate and build local-db Docker Compose profile
+        env:
+          JWT_ACCESS_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          JWT_REFRESH_SECRET: 1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          APPROVAL_HMAC_SECRET: 2123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          AUDIT_CHECKPOINT_SECRET: 3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          POSTGRES_OWNER_PASSWORD: ci_owner_password_1234567890
+          POSTGRES_APP_PASSWORD: ci_app_password_1234567890
+          REDIS_PASSWORD: ci_redis_password_1234567890
+        run: |
+          docker compose --profile local-db config
+          docker compose --profile local-db build
+
+      - name: Validate and build supabase Docker Compose profile
+        env:
+          SUPABASE_DB_URL: postgresql://agentfence_app:ci_app_pass@db.example.supabase.co:5432/postgres?sslmode=require
+          CORS_ALLOWED_ORIGINS: https://agentfence.example.com
+          JWT_ACCESS_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          JWT_REFRESH_SECRET: 1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          APPROVAL_HMAC_SECRET: 2123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          AUDIT_CHECKPOINT_SECRET: 3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        run: |
+          docker compose --profile supabase config
+          docker compose --profile supabase build
