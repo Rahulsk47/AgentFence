@@ -48,6 +48,8 @@ export interface VerifiedConnectedDatabase {
   currentUser: string;
   serverVersion: string;
   serverAddr: string | null;
+  clientAddr: string | null;
+  serverPort: number | null;
 }
 
 function parseAllowlist(
@@ -81,6 +83,46 @@ function isForbiddenProductionDatabaseName(dbName: string): boolean {
 
 function normalizeHost(hostname: string): string {
   return hostname.replace(/^\[|\]$/g, '').trim().toLowerCase();
+}
+
+function stripCidrMask(addr: string): string {
+  return addr.split('/')[0].trim().toLowerCase();
+}
+
+function parseIpv4Octets(addr: string): [number, number, number, number] | null {
+  const ip = stripCidrMask(addr);
+  const parts = ip.split('.');
+  if (parts.length !== 4) return null;
+  const nums: number[] = [];
+  for (const part of parts) {
+    if (!/^\d{1,3}$/.test(part)) return null;
+    const n = Number(part);
+    if (!Number.isInteger(n) || n < 0 || n > 255) return null;
+    nums.push(n);
+  }
+  return [nums[0], nums[1], nums[2], nums[3]];
+}
+
+function isLoopbackIp(addr: string): boolean {
+  const ip = stripCidrMask(addr);
+  if (ip === '::1') return true;
+  const octets = parseIpv4Octets(ip);
+  return octets !== null && octets[0] === 127;
+}
+
+/**
+ * Narrowly matches Docker's default bridge address space (172.16.0.0/12).
+ * Deliberately excludes 10.0.0.0/8, 192.168.0.0/16, link-local, and public ranges.
+ */
+function isDockerBridgeIpv4(octets: [number, number, number, number]): boolean {
+  return octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31;
+}
+
+function isSameSlash16Subnet(
+  a: [number, number, number, number],
+  b: [number, number, number, number]
+): boolean {
+  return a[0] === b[0] && a[1] === b[1];
 }
 
 function buildUsageHelp(): string {
@@ -244,16 +286,30 @@ export function assertSafeDisposablePostgresTarget(
 
 /**
  * Verifies the live connected PostgreSQL database identity BEFORE any destructive SQL runs.
+ *
+ * When connecting via a loopback host (`127.0.0.1`, `localhost`, `::1`):
+ * - By default (fail-closed), `inet_server_addr()` must be loopback (`127.0.0.0/8` or `::1`)
+ *   or `null` (local Unix domain socket).
+ * - For local Docker port-forwarded containers (e.g., GitHub Actions `services.postgres`
+ *   publishing `5432:5432` to `127.0.0.1`), PostgreSQL reports its container bridge interface IP
+ *   (e.g., `172.18.0.2/32`) while `inet_client_addr()` reports the local Docker bridge gateway
+ *   in the exact same `/16` subnet (e.g., `172.18.0.1/32`). This topology is permitted ONLY
+ *   when `TEST_POSTGRES_ALLOW_DOCKER_LOOPBACK=1` is explicitly set AND all independent checks
+ *   pass: Docker bridge range (`172.16.0.0/12`), matching `/16` client/server subnet, exact
+ *   database name and user match, non-production DB allowlist, and destructive authorization.
  */
 export async function verifyConnectedDisposableDatabase(
   client: PgQueryable,
-  target: ValidatedTestPostgresTarget
+  target: ValidatedTestPostgresTarget,
+  env: NodeJS.ProcessEnv = process.env
 ): Promise<VerifiedConnectedDatabase> {
   const res = await client.query(
     `SELECT current_database() AS db_name,
             current_user AS db_user,
             version() AS server_version,
-            inet_server_addr()::text AS server_addr`
+            inet_server_addr()::text AS server_addr,
+            inet_client_addr()::text AS client_addr,
+            inet_server_port() AS server_port`
   );
 
   const row = res.rows[0] ?? {};
@@ -261,6 +317,12 @@ export async function verifyConnectedDisposableDatabase(
   const currentUser = String(row.db_user ?? '').trim();
   const serverVersion = String(row.server_version ?? '').trim();
   const serverAddr = row.server_addr ? String(row.server_addr).trim() : null;
+  const clientAddr = row.client_addr ? String(row.client_addr).trim() : null;
+  const rawServerPort = row.server_port;
+  const serverPort =
+    rawServerPort !== undefined && rawServerPort !== null && Number.isFinite(Number(rawServerPort))
+      ? Number(rawServerPort)
+      : null;
 
   if (!/PostgreSQL/i.test(serverVersion)) {
     throw new Error(
@@ -271,6 +333,12 @@ export async function verifyConnectedDisposableDatabase(
   if (!currentDatabase || !currentUser) {
     throw new Error(
       'Database identity verification failed: unable to confirm current_database() and current_user.'
+    );
+  }
+
+  if (target.username && currentUser.toLowerCase() !== target.username.toLowerCase()) {
+    throw new Error(
+      `Database identity verification failed: connected user "${currentUser}" does not match URL user "${target.username}".`
     );
   }
 
@@ -298,20 +366,36 @@ export async function verifyConnectedDisposableDatabase(
     );
   }
 
-  // If connecting via loopback host and server reports a concrete IP, verify it is loopback
+  // Verify client vs server address topology when connecting to a loopback host
   const isLoopbackHost =
     target.host === '127.0.0.1' || target.host === 'localhost' || target.host === '::1';
-  if (
-    isLoopbackHost &&
-    serverAddr &&
-    !serverAddr.startsWith('127.') &&
-    serverAddr !== '::1' &&
-    !serverAddr.startsWith('::1/') &&
-    !serverAddr.startsWith('127.0.0.1/')
-  ) {
-    throw new Error(
-      `Database identity verification failed: loopback host "${target.host}" resolved to non-loopback server address "${serverAddr}".`
-    );
+  if (isLoopbackHost && serverAddr && !isLoopbackIp(serverAddr)) {
+    const allowDockerLoopback = env.TEST_POSTGRES_ALLOW_DOCKER_LOOPBACK === '1';
+    if (!allowDockerLoopback) {
+      throw new Error(
+        `Database identity verification failed: loopback host "${target.host}" resolved to non-loopback server address "${serverAddr}". ` +
+          'For local Docker port-forwarded test containers (e.g. GitHub Actions postgres service), set TEST_POSTGRES_ALLOW_DOCKER_LOOPBACK=1.'
+      );
+    }
+
+    const serverOctets = parseIpv4Octets(serverAddr);
+    const clientOctets = clientAddr ? parseIpv4Octets(clientAddr) : null;
+
+    if (!serverOctets || !isDockerBridgeIpv4(serverOctets)) {
+      throw new Error(
+        `Database identity verification failed: non-loopback server address "${serverAddr}" is outside the allowed local Docker bridge subnet (172.16.0.0/12).`
+      );
+    }
+
+    if (
+      !clientOctets ||
+      !isDockerBridgeIpv4(clientOctets) ||
+      !isSameSlash16Subnet(serverOctets, clientOctets)
+    ) {
+      throw new Error(
+        `Database identity verification failed: Docker bridge server "${serverAddr}" requires matching same-subnet Docker bridge client address (observed inet_client_addr="${clientAddr ?? 'null'}").`
+      );
+    }
   }
 
   return {
@@ -319,6 +403,8 @@ export async function verifyConnectedDisposableDatabase(
     currentUser,
     serverVersion,
     serverAddr,
+    clientAddr,
+    serverPort,
   };
 }
 
@@ -334,7 +420,7 @@ export async function resetDisposableTestSchemaSafely(
   identity: VerifiedConnectedDatabase;
 }> {
   const target = assertSafeDisposablePostgresTarget(env);
-  const identity = await verifyConnectedDisposableDatabase(client, target);
+  const identity = await verifyConnectedDisposableDatabase(client, target, env);
   await client.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
   return { target, identity };
 }

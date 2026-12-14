@@ -26,12 +26,13 @@ jobs:
           --health-retries 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js 22 LTS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
+          package-manager-cache: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -52,6 +53,9 @@ jobs:
         env:
           TEST_POSTGRES_URL: postgresql://postgres:ci_disposable_pg_password@127.0.0.1:5432/agentfence_test
           TEST_POSTGRES_ALLOW_DESTRUCTIVE: '1'
+          # Narrowly authorizes local Docker bridge port-forwarding (172.16.0.0/12 with matching client/server /16 subnet)
+          # used by GitHub Actions services.postgres publishing 5432:5432 to 127.0.0.1.
+          TEST_POSTGRES_ALLOW_DOCKER_LOOPBACK: '1'
         run: npm run test:postgres
 
       - name: Production build
@@ -62,34 +66,32 @@ jobs:
   docker-compose-builds:
     name: Docker Image & Compose Profile Builds
     runs-on: ubuntu-latest
+    env:
+      # Safe CI-only non-production placeholders for Docker Compose v2 full-file interpolation.
+      # Docker Compose v2 evaluates all required (${VAR:?...}) placeholders across every service
+      # in docker-compose.yml before applying --profile filtering, keeping production checks strict.
+      JWT_ACCESS_SECRET: ci_placeholder_jwt_access_secret_not_for_production_000000000001
+      JWT_REFRESH_SECRET: ci_placeholder_jwt_refresh_secret_not_for_production_000000002
+      APPROVAL_HMAC_SECRET: ci_placeholder_approval_hmac_secret_not_for_production_000000003
+      AUDIT_CHECKPOINT_SECRET: ci_placeholder_audit_checkpoint_secret_not_for_prod_000000000004
+      POSTGRES_OWNER_PASSWORD: ci_placeholder_owner_password_not_real
+      POSTGRES_APP_PASSWORD: ci_placeholder_app_password_not_real
+      REDIS_PASSWORD: ci_placeholder_redis_password_not_real
+      SUPABASE_DB_URL: postgresql://agentfence_app:ci_placeholder_not_real@db.ci.invalid:5432/postgres?sslmode=require
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Build production Docker image directly
         run: docker build -f docker/production.dockerfile -t agentfence:prod .
 
       - name: Validate and build local-db Docker Compose profile
-        env:
-          JWT_ACCESS_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          JWT_REFRESH_SECRET: 1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          APPROVAL_HMAC_SECRET: 2123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          AUDIT_CHECKPOINT_SECRET: 3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          POSTGRES_OWNER_PASSWORD: ci_owner_password_1234567890
-          POSTGRES_APP_PASSWORD: ci_app_password_1234567890
-          REDIS_PASSWORD: ci_redis_password_1234567890
         run: |
-          docker compose --profile local-db config
+          docker compose --profile local-db config >/dev/null
           docker compose --profile local-db build
 
       - name: Validate and build supabase Docker Compose profile
-        env:
-          SUPABASE_DB_URL: postgresql://agentfence_app:ci_app_pass@db.example.supabase.co:5432/postgres?sslmode=require
-          CORS_ALLOWED_ORIGINS: https://agentfence.example.com
-          JWT_ACCESS_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          JWT_REFRESH_SECRET: 1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          APPROVAL_HMAC_SECRET: 2123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-          AUDIT_CHECKPOINT_SECRET: 3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
         run: |
-          docker compose --profile supabase config
+          docker compose --profile supabase config >/dev/null
           docker compose --profile supabase build
